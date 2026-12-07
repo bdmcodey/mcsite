@@ -10,7 +10,7 @@ It writes:
 
 The poster is the page at /poster/print/ (templates/poster_print.html and
 static/css/poster-print.css), drawn from the same figures and numbers as
-/poster/. Run poster/build_figures.py first if the Workbench has changed.
+/poster/. Those are frozen at Workbench 0.50.0, the version shown at the conference.
 
 Needs: pip install segno playwright, then playwright install chromium. The PDF
 is only written if everything fits on the sheet; otherwise the script says

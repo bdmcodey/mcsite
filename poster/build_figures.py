@@ -1,8 +1,9 @@
 """
 Build the poster's figures and numbers from the Holdings Workbench repository.
 
-Every number on the poster and the /poster/ page comes from here, so that the
-recount before the print freeze is one command rather than a re-reading:
+Every number on the poster and the /poster/ page comes from here. They are a
+record of the Workbench at 0.50.0, the version shown at the conference, so the
+script runs only against that version (commit a7fd5ea):
 
     python poster/build_figures.py --workbench ../holdings-workbench
 
@@ -60,6 +61,10 @@ TOKENS = [
 ]
 
 # Milestones on the release strip: (version, short label).
+# The version shown at the ALA Core Forum, November 18-20, 2026. The poster and
+# its page are frozen at it; see poster/README.md.
+POSTER_VERSION = "0.50.0"
+
 MILESTONES = [
     ("0.1.0", "First working version"),
     ("0.11.0", "Workbench replaces the other two"),
@@ -867,6 +872,9 @@ def main():
         sys.exit(f"Stopped: {e}")
 
     latest_v, latest_d = releases[-1]
+    if latest_v != POSTER_VERSION:
+        sys.exit(f"Stopped: the poster is a record of Workbench {POSTER_VERSION}, but this checkout is "
+                 f"{latest_v}. Check out the Workbench at {POSTER_VERSION} (commit a7fd5ea) to rebuild.")
     if latest_v != version:
         sys.exit(f"Stopped: about.json says version {version}, but its newest changelog entry is {latest_v}")
     months = Counter(d.strftime("%Y-%m") for _, d in releases)
